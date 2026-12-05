@@ -1,0 +1,27 @@
+name: iRemote WDA build (iOS real device, unsigned)
+
+on:
+  push:
+    branches: [iremote]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode version
+        run: xcodebuild -version
+      - name: Build WebDriverAgentRunner (unsigned)
+        env:
+          DERIVED_DATA_PATH: appium_wda_ios
+          SCHEME: WebDriverAgentRunner
+          DESTINATION: generic/platform=iOS
+          WD: appium_wda_ios/Build/Products/Debug-iphoneos
+          ZIP_PKG_NAME: WebDriverAgentRunner-Runner.zip
+        run: sh Scripts/ci/build-real.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WebDriverAgentRunner-Runner-iremote
+          path: WebDriverAgentRunner-Runner.zip

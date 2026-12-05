@@ -21,7 +21,7 @@ jobs:
           WD: appium_wda_ios/Build/Products/Debug-iphoneos
           ZIP_PKG_NAME: WebDriverAgentRunner-Runner.zip
         run: sh Scripts/ci/build-real.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: WebDriverAgentRunner-Runner-iremote
           path: WebDriverAgentRunner-Runner.zip
